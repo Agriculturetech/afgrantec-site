@@ -1,15 +1,20 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://afgrantec.com',
+  integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
     server: {
-      // `astro dev` no ejecuta PHP: reenvía /api/* a `pnpm dev:api`.
+      // `astro dev` no ejecuta PHP: reenvía solo /api/contact.php a `pnpm dev:api`.
+      // No proxyar /api/* completo: también captura la importación Vite de
+      // /api/rules.json?import, que debe resolver el propio servidor de Astro.
       proxy: {
-        '/api': {
+        '/api/contact.php': {
           target: 'http://127.0.0.1:8081',
           changeOrigin: false,
         },
